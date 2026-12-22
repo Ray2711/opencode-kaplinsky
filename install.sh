@@ -41,6 +41,8 @@ done
 mkdir -p "$CONFIG_DIR/agents/kaplinsky"
 cp "$REPO_DIR/agents/kaplinsky/AGENT.md" "$CONFIG_DIR/agents/kaplinsky/AGENT.md"
 echo "Installed agent: $CONFIG_DIR/agents/kaplinsky/AGENT.md"
+cp "$REPO_DIR/agents/kaplinsky/dossier.schema.yaml" "$CONFIG_DIR/agents/kaplinsky/dossier.schema.yaml"
+echo "Installed schema: $CONFIG_DIR/agents/kaplinsky/dossier.schema.yaml"
 
 for skill in "$REPO_DIR"/skills/kaplinsky-*/; do
 	name="$(basename "${skill%/}")"
