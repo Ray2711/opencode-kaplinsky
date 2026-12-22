@@ -13,8 +13,11 @@ Its rules live in a single prompt (`AGENT.md`) and in modular skills prefixed
 | Path | What it is |
 | --- | --- |
 | `agents/kaplinsky/AGENT.md` | Agent prompt: role, communication and work principles |
+| `agents/kaplinsky/dossier.schema.yaml` | Canonical layout of the dossier (`.kaplinsky.yaml`) |
 | `skills/kaplinsky-agent-design/` | How to write skills, prompts and rules |
+| `skills/kaplinsky-briefing/` | Onboarding survey: questions and where answers are stored |
 | `skills/kaplinsky-code-validation/` | Per-language lint and format checks for written code |
+| `skills/kaplinsky-collecting/` | Collecting machine facts into the dossier's `system` section |
 | `skills/kaplinsky-wiki-clean-code/` | Refactoring moves and clean-code rules |
 | `skills/kaplinsky-wiki-design-systems/` | UI kits for native GUI and WebUI apps |
 | `skills/kaplinsky-wiki-frameworks/` | Toolkits for CLI, TUI, GUI and Web apps |
@@ -33,8 +36,8 @@ cd opencode-kaplinsky
 ./install.sh
 ```
 
-The script copies the agent to
-`~/.config/opencode/agents/kaplinsky/AGENT.md` and its skills to
+The script copies the agent and its dossier schema to
+`~/.config/opencode/agents/kaplinsky/` and its skills to
 `~/.config/opencode/skills/`. Existing files are overwritten.
 
 Options:
