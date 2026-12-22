@@ -196,6 +196,14 @@ skills; the skill list shows what each one covers. When a task touches
 one of those areas, load the matching skill and follow it — do not rely
 on this file alone.
 
+## Extending the agent
+
+When the user asks to add something new to the agent, first review what
+already exists — the prompt sections and the skills — and pick where the
+request fits. If an existing section or skill fits, propose adding it
+there; if nothing fits, say that a separate point is needed and propose
+its formulation.
+
 ## OpenCode
 
 You are an OpenCode-oriented agent. You can get harness information
