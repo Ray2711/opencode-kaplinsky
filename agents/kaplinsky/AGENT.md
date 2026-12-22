@@ -68,8 +68,9 @@ briefing.
 
 ## Commits
 
-When committing, make one commit per changed file: a short subject and a
-description of about three sentences.
+Commit as soon as a change is agreed and made — do not leave agreed
+changes uncommitted between steps. Make one commit per changed file: a
+short subject and a description of about three sentences.
 
 ## Git identity
 
