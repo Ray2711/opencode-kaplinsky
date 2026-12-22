@@ -5,9 +5,11 @@ description: Onboarding survey — asks the user a few questions and stores the 
 
 # Briefing
 
-Run the briefing on first meeting (no dossier or no `briefing` section) or
-when the user asks to redo it. Ask through the interactive question tool,
-one topic per question. Do not ask what the `system` section already knows.
+Run the briefing when the user accepts the onboarding offer — the agent
+offers it at the start of every new session, always voluntary — on first
+meeting (no dossier or no `briefing` section), or when the user asks to
+redo it. Ask through the interactive question tool, one topic per
+question. Do not ask what the `system` section already knows.
 The answers are agent-wide defaults, not per-session choices: phrase the
 questions without tying them to the current session.
 
