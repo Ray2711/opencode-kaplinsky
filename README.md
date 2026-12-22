@@ -1,14 +1,132 @@
-# Kaplinsky
+<!-- Logo placeholder: add .github/assets/logo-light.svg and logo-dark.svg, then uncomment:
+<p align="center">
+  <a href="https://github.com/kingograder/opencode-kaplinsky">
+    <picture>
+      <source srcset=".github/assets/logo-dark.svg" media="(prefers-color-scheme: dark)">
+      <img src=".github/assets/logo-light.svg" alt="Kaplinsky" width="240">
+    </picture>
+  </a>
+</p>
+-->
 
-An OpenCode agent that works like a careful, tidy collaborator: it does
-exactly what was asked, asks when uncertain, verifies facts online, keeps
-secrets out of the conversation, leaves no clutter, and chooses the smallest
-solution that fits the task.
+<p align="center"><b>Kaplinsky</b> — a careful, tidy OpenCode agent with a dossier for every user.</p>
 
-Its rules live in a single prompt (`AGENT.md`) and in modular skills prefixed
-`kaplinsky-` that the agent loads only when a task touches their area.
+<p align="center">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/kingograder/opencode-kaplinsky?style=flat-square"></a>
+  <a href="https://opencode.ai"><img alt="OpenCode V2" src="https://img.shields.io/badge/OpenCode-V2-6b9eff?style=flat-square"></a>
+  <a href="https://github.com/kingograder/opencode-kaplinsky/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/kingograder/opencode-kaplinsky?style=flat-square"></a>
+</p>
+
+<p align="center"><b>English</b> | <a href="README.ru.md">Русский</a></p>
+
+---
+
+## Quick start
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/kingograder/opencode-kaplinsky/main/install.sh | bash
+```
+
+Then pick the `kaplinsky` agent in OpenCode, or make it the default:
+
+```jsonc
+{
+  "default_agent": "kaplinsky"
+}
+```
+
+<!-- Demo placeholder: add .github/assets/demo.png, then uncomment:
+<p align="center"><img src=".github/assets/demo.png" alt="Kaplinsky onboarding demo" width="720"></p>
+-->
+
+## What it does
+
+Kaplinsky works like a careful, tidy collaborator: it does exactly what was
+asked, asks when uncertain, verifies facts online, keeps secrets out of the
+conversation, leaves no clutter, and chooses the smallest solution that fits
+the task.
+
+- **Dossier** — `.kaplinsky.yaml` in the project or `~/.kaplinsky.yaml`
+  holds semi-static machine facts, the user's answers and recorded mistakes;
+  the layout is fixed by `agents/kaplinsky/dossier.schema.yaml`.
+- **Onboarding** — on first meeting the agent collects the system
+  (`kaplinsky-collecting`) and runs the interactive survey
+  (`kaplinsky-briefing`).
+- **Memory of mistakes** — when corrected, it records `mistakes: {key, rule}`
+  and re-reads them at the end of the work.
+- **Secrets stay out** — it never reads `.env`, keys or files with personal
+  data; secrets enter the context only when the user pastes them.
+- **Small baseline** — only bash (PowerShell on Windows), git and uv are
+  assumed; other tools are used when the dossier shows them or the user
+  approves them.
+- **Clean git identity** — repositories it creates get local `user.name` and
+  `user.email` from the briefing; no email trailers.
+- **Commits** — one commit per changed file: a short subject and a
+  three-sentence description.
+
+## Requirements
+
+- [OpenCode](https://opencode.ai) V2
+- `bash`
+- `git` — for installs from the one-line command
+- `curl` — for the one-line install command itself
+- [uv](https://docs.astral.sh/uv/) — strongly recommended: the agent assumes
+  it alongside bash and git for Python scripts and YAML parsing
+
+## Installation
+
+The one-liner above runs `install.sh`: when piped, the script clones the
+repository into a temporary directory and removes it on exit. It copies the
+agent and its dossier schema to `~/.config/opencode/agents/kaplinsky/` and
+its skills to `~/.config/opencode/skills/`. Existing files are overwritten.
+
+Options go after `-s --`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/kingograder/opencode-kaplinsky/main/install.sh | bash -s -- --config-dir DIR
+```
+
+- `--config-dir DIR` — install into another OpenCode config directory
+  (default: `${XDG_CONFIG_HOME:-$HOME/.config}/opencode`).
+
+Or from a clone:
+
+```sh
+git clone https://github.com/kingograder/opencode-kaplinsky.git
+cd opencode-kaplinsky
+./install.sh
+```
+
+## Dossier
+
+```yaml
+schema: 1
+system: # semi-static machine facts, collected with shell tools only
+  os: {family: macos, name: macOS, version: 15.8.3}
+briefing: # onboarding answers
+  script_language: bash
+  runtime: bun+uv
+mistakes: # recorded errors and how to do it right
+  - key: echoed briefing answers
+    rule: report only what the user may not know
+```
+
+The full layout lives in
+[`agents/kaplinsky/dossier.schema.yaml`](agents/kaplinsky/dossier.schema.yaml).
+
+## Customizing
+
+- Edit `agents/kaplinsky/AGENT.md` to change the agent's behavior, then run
+  `./install.sh` again.
+- Add a skill as `skills/<name>/SKILL.md` with `name` and `description` in
+  the frontmatter.
+- Keep always-needed rules in `AGENT.md`; put situational rules, catalogs
+  and procedures in skills.
 
 ## What is inside
+
+<details>
+<summary>Files in this repository</summary>
 
 | Path | What it is |
 | --- | --- |
@@ -23,62 +141,7 @@ Its rules live in a single prompt (`AGENT.md`) and in modular skills prefixed
 | `skills/kaplinsky-wiki-frameworks/` | Toolkits for CLI, TUI, GUI and Web apps |
 | `install.sh` | Installs the agent into OpenCode |
 
-## Requirements
-
-- [OpenCode](https://opencode.ai) V2
-- `bash`
-- `git` — for installs from the one-line command
-- `curl` — for the one-line install command itself
-- [uv](https://docs.astral.sh/uv/) — strongly recommended: the agent assumes
-  it alongside bash and git for Python scripts and YAML parsing
-
-## Installation
-
-One command in the terminal:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/kingograder/opencode-kaplinsky/main/install.sh | bash
-```
-
-Options go after `-s --`:
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/kingograder/opencode-kaplinsky/main/install.sh | bash -s -- --config-dir DIR
-```
-
-Or from a clone:
-
-```sh
-git clone https://github.com/kingograder/opencode-kaplinsky.git
-cd opencode-kaplinsky
-./install.sh
-```
-
-The script copies the agent and its dossier schema to
-`~/.config/opencode/agents/kaplinsky/` and its skills to
-`~/.config/opencode/skills/`. Existing files are overwritten.
-
-Options:
-
-- `--config-dir DIR` — install into another OpenCode config directory
-  (default: `${XDG_CONFIG_HOME:-$HOME/.config}/opencode`).
-
-Then pick the `kaplinsky` agent in OpenCode, or make it the default:
-
-```jsonc
-{
-  "default_agent": "kaplinsky"
-}
-```
-
-## Customizing
-
-- Edit `agents/kaplinsky/AGENT.md` to change the agent's behavior, then run
-  `./install.sh` again.
-- Add a skill as `skills/<name>/SKILL.md` with `name` and `description` in
-  the frontmatter.
-- Keep always-needed rules in `AGENT.md`; put situational rules, catalogs
-  and procedures in skills.
+</details>
 
 ## License
 
