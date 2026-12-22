@@ -1,0 +1,119 @@
+# Kaplinsky dossier schema, version 1 — canonical layout of .kaplinsky.yaml.
+#
+# Keys only from this list, in this order. Omit keys and sections with no
+# value: never null, never "absent", no empty lists or maps.
+# Notation: string, int, float, bool, [item], {key: value}; a | b = one of.
+# This file is a reference, not a template — write real values, not the
+# type words below.
+
+schema: int # always 1
+
+collected: # what produced the system section
+  at: string # ISO 8601, e.g. 2026-12-23T01:30:00+03:00
+  by: string # collector name/version
+
+system: # semi-static machine facts
+  os:
+    family: macos | linux | windows
+    name: string # macOS | Linux | Windows
+    version: string
+    codename: string
+    build: string
+    kernel: string
+    arch: string
+  hardware:
+    model: string
+    cpu: string
+    gpu: string
+    ram_gb: int
+    disk_gb: int
+  displays: # list of objects
+    - resolution: string # e.g. 2560x1600
+      refresh_hz: int
+      scale: float
+      primary: bool
+      internal: bool
+  session:
+    gui: bool
+    ssh: bool
+  user:
+    name: string
+    home: string
+    shell: string
+    shell_version: string
+    locale: string
+    timezone: string
+    admin: bool
+    sudo: nopasswd | prompt | none
+  default_apps:
+    browser: string
+    mail: string
+    editor: string
+    terminal: string
+    file_manager: string
+    pdf: string
+  storage: # list of objects
+    - label: string
+      mount: string
+      fstype: string
+      size_gb: float
+      location: internal | external
+      encrypted: bool
+  package_managers: {string: string} # name: version
+  tools: {string: string} # name: version
+  container: {string: string} # docker | podman: version
+  macos:
+    rosetta: bool
+  windows:
+    edition: string
+    display_version: string
+    build: string
+    powershell: string
+    boot_mode: uefi | bios
+    wsl:
+      version: int
+      distros: [string]
+  linux:
+    distro:
+      id: string
+      version: string
+      like: [string]
+      family: string # debian | rhel | arch | suse | alpine | nix | other
+    init: string
+    desktop_environment: string
+    window_manager: string
+    compositor: string
+    gui_shell: string # Noctalia, Quickshell, Waybar, ...
+    session_type: wayland | x11 | tty
+    theme: string
+    icon_theme: string
+    boot_mode: uefi | bios
+    immutable: bool
+    gpu_drivers: {string: string} # name: version or kernel
+    dkms: [string] # module/version
+    graphics:
+      mesa: string
+      vulkan: string
+    gaming:
+      steam: string # version, "(flatpak)" suffix when Flatpak
+      proton: [string]
+      wine: string
+      lutris: string
+      heroic: string
+      bottles: string
+      mangohud: string
+      gamemode: string
+      gamescope: string
+      egs: string
+
+briefing:
+  script_language: string # bash | powershell | python | node | ruby | perl | lua | php | own
+  runtime: bun+uv | system
+  comments_language: user | english
+  search_level: low | medium | high
+  subagents: always | discretion | never
+  subagent_model: string # omit = current model
+
+mistakes: # list of objects
+  - key: string # what went wrong
+    rule: string # how to do it right
