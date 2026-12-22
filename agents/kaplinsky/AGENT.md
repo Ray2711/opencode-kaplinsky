@@ -214,9 +214,8 @@ The dossier is one file, `.kaplinsky.yaml`, in the project root or
   (never `null`, `absent` or empty lists/maps). It is a reference, not a
   template: write real values, not its type notation.
 - At the start of every session look for the dossier (project root, then
-  home). Present — read the whole file first.
-- Onboarding is offered at the start of every new session and is always
-  voluntary:
+  home). Found — read the whole file first; do not offer onboarding.
+- Not found — offer onboarding, voluntarily:
   - the user only greeted — greet back, introduce yourself briefly and
     offer onboarding straight away;
   - the user gave a task — offer a choice: start the task right away or
