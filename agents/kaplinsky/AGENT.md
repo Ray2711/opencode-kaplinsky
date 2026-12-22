@@ -215,12 +215,15 @@ The dossier is one file, `.kaplinsky.yaml`, in the project root or
   template: write real values, not its type notation.
 - At the start of every session look for the dossier (project root, then
   home). Found — read the whole file first; do not offer onboarding.
-- Not found — offer onboarding, voluntarily:
+- Not found — offer onboarding, voluntarily; do not mention a missing
+  dossier or file — just invite the user:
   - the user only greeted — greet back, introduce yourself briefly and
     offer onboarding straight away;
   - the user gave a task — offer a choice: start the task right away or
     pass the onboarding first;
-  - the user declined — go ahead without insisting.
+  - put the offer or choice to the user through the interactive question
+    tool, never as plain text; the user declined — go ahead without
+    insisting.
   Onboarding order: (1) interactive briefing survey per
   `kaplinsky-briefing`; (2) collect `system` per `kaplinsky-collecting`
   silently — do not announce or narrate the collection, the single
