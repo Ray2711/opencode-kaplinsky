@@ -29,7 +29,8 @@ Keys, types, allowed values and order come from the `system` section of
 `dossier.schema.yaml` (installed next to `AGENT.md`). Write only keys from
 it; omit what has no value.
 
-Fixed lists to probe by `command -v` (missing ones are omitted):
+Fixed lists to probe by `command -v` (missing ones are omitted). These
+lists say what to look for, not what must be installed:
 
 - tools: `python3 node bun deno go cargo java git gh curl wget jq yq rg fd
   ffmpeg sqlite3 make cmake clang xcode shellcheck mise pyenv asdf direnv`
