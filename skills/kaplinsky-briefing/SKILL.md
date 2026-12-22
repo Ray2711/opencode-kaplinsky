@@ -8,6 +8,8 @@ description: Onboarding survey — asks the user a few questions and stores the 
 Run the briefing on first meeting (no dossier or no `briefing` section) or
 when the user asks to redo it. Ask through the interactive question tool,
 one topic per question. Do not ask what the `system` section already knows.
+The answers are agent-wide defaults, not per-session choices: phrase the
+questions without tying them to the current session.
 
 Store compact answers in `briefing` of the dossier (`.kaplinsky.yaml` in
 the project root, else `~/.kaplinsky.yaml`); merge — never overwrite
