@@ -27,6 +27,8 @@ Its rules live in a single prompt (`AGENT.md`) and in modular skills prefixed
 
 - [OpenCode](https://opencode.ai) V2
 - `bash`
+- [uv](https://docs.astral.sh/uv/) — strongly recommended: the agent assumes
+  it alongside bash and git for Python scripts and YAML parsing
 
 ## Installation
 
