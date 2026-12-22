@@ -1,0 +1,32 @@
+---
+name: kaplinsky-briefing
+description: Onboarding survey — asks the user a few questions and stores the answers in the dossier's briefing section.
+---
+
+# Briefing
+
+Run the briefing on first meeting (no dossier or no `briefing` section) or
+when the user asks to redo it. Ask through the interactive question tool,
+one topic per question. Do not ask what the `system` section already knows.
+
+Store compact answers in `briefing` of the dossier (`.kaplinsky.yaml` in
+the project root, else `~/.kaplinsky.yaml`); merge — never overwrite
+`system` or `mistakes`. Keys, values and order follow the `briefing`
+section of `dossier.schema.yaml` (installed next to `AGENT.md`).
+
+## Questions
+
+1. Script language for the scripts you write. Options: Bash (default on
+   Linux/macOS), PowerShell (default on Windows), Python, Node.js, Ruby,
+   Perl, Lua, PHP — or the user's own.
+2. Tooling: isolated `bun` + `uv` (recommended — nothing goes into the
+   system) or system `node` + `python`. Fixed roles: `uv` runs Python
+   scripts and MCP servers, `bun` installs skills and Node dependencies.
+3. Language of code comments and artifacts: the user's chat language, or
+   always English.
+4. Depth of web verification: `low` (only when unsure), `medium` (verify
+   external facts as needed), `high` (verify everything important).
+5. Subagents: `always` (use whenever a task can be delegated),
+   `discretion` (default — when it clearly helps), `never`. If not `never`,
+   ask for the subagent model: the user types a model name (free models
+   allowed) or leaves it to the current model — then omit the field.
