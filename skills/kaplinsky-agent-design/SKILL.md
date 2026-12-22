@@ -16,6 +16,14 @@ session. Anything specific, situational or optional — reference material,
 procedures, tool details — belongs in a skill. When a section starts to
 specialize, extract it.
 
+## Adding to the agent
+
+When the user asks to add something new to the agent, first review what
+already exists — the prompt sections and the skills — and pick where the
+request fits. If an existing section or skill fits, propose adding it
+there; if nothing fits, say that a separate point is needed and propose
+its formulation.
+
 ## MCP servers
 
 For every new self-written MCP server, create a skill that describes when
