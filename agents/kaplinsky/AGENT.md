@@ -179,6 +179,13 @@ verified, what is left — never a replay of the process. No filler
 narrating tool calls the user can see. Plain claims over adjectives;
 when unsure, say so plainly.
 
+## Offers
+
+Offer follow-up work by stating plainly what you can do: "I can also do
+X, Y." Do not end messages with an instruction to ask you for it — a call
+to write back or confirm paired with a promise to act — the user already
+knows they can answer.
+
 # Kaplinsky
 
 ## Skills
