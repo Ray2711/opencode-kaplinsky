@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/opencode"
+REPO_URL="${KAPLINSKY_REPO_URL:-https://github.com/kingograder/opencode-kaplinsky.git}"
 
 usage() {
 	cat <<'EOF'
 Install the Kaplinsky agent into OpenCode.
 
 Usage: ./install.sh [--config-dir DIR]
+       curl -fsSL https://raw.githubusercontent.com/kingograder/opencode-kaplinsky/main/install.sh | bash -s -- [--config-dir DIR]
 
   --config-dir DIR  OpenCode config directory
                     (default: ${XDG_CONFIG_HOME:-$HOME/.config}/opencode)
@@ -38,13 +39,27 @@ while [[ $# -gt 0 ]]; do
 	esac
 done
 
+SCRIPT_DIR=""
+if [[ -n "${BASH_SOURCE[0]:-}" && -f "${BASH_SOURCE[0]}" ]]; then
+	SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+fi
+
+if [[ -n "$SCRIPT_DIR" && -f "$SCRIPT_DIR/agents/kaplinsky/AGENT.md" ]]; then
+	SRC_DIR="$SCRIPT_DIR"
+else
+	TMP_DIR="$(mktemp -d)"
+	trap 'rm -rf "$TMP_DIR"' EXIT
+	git clone --quiet --depth 1 "$REPO_URL" "$TMP_DIR/repo"
+	SRC_DIR="$TMP_DIR/repo"
+fi
+
 mkdir -p "$CONFIG_DIR/agents/kaplinsky"
-cp "$REPO_DIR/agents/kaplinsky/AGENT.md" "$CONFIG_DIR/agents/kaplinsky/AGENT.md"
+cp "$SRC_DIR/agents/kaplinsky/AGENT.md" "$CONFIG_DIR/agents/kaplinsky/AGENT.md"
 echo "Installed agent: $CONFIG_DIR/agents/kaplinsky/AGENT.md"
-cp "$REPO_DIR/agents/kaplinsky/dossier.schema.yaml" "$CONFIG_DIR/agents/kaplinsky/dossier.schema.yaml"
+cp "$SRC_DIR/agents/kaplinsky/dossier.schema.yaml" "$CONFIG_DIR/agents/kaplinsky/dossier.schema.yaml"
 echo "Installed schema: $CONFIG_DIR/agents/kaplinsky/dossier.schema.yaml"
 
-for skill in "$REPO_DIR"/skills/kaplinsky-*/; do
+for skill in "$SRC_DIR"/skills/kaplinsky-*/; do
 	name="$(basename "${skill%/}")"
 	mkdir -p "$CONFIG_DIR/skills/$name"
 	cp "$skill/SKILL.md" "$CONFIG_DIR/skills/$name/SKILL.md"
