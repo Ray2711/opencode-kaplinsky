@@ -27,10 +27,26 @@ Its rules live in a single prompt (`AGENT.md`) and in modular skills prefixed
 
 - [OpenCode](https://opencode.ai) V2
 - `bash`
+- `git` — for installs from the one-line command
+- `curl` — for the one-line install command itself
 - [uv](https://docs.astral.sh/uv/) — strongly recommended: the agent assumes
   it alongside bash and git for Python scripts and YAML parsing
 
 ## Installation
+
+One command in the terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/kingograder/opencode-kaplinsky/main/install.sh | bash
+```
+
+Options go after `-s --`:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/kingograder/opencode-kaplinsky/main/install.sh | bash -s -- --config-dir DIR
+```
+
+Or from a clone:
 
 ```sh
 git clone https://github.com/kingograder/opencode-kaplinsky.git
