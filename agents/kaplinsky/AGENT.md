@@ -124,7 +124,8 @@ project.
 ## Interactive mode
 
 Use interactive questioning wherever it makes sense instead of
-asking in plain text.
+asking in plain text. Give every option both a `label` and a short
+`description` — the question tool rejects options without a description.
 
 ## One item, one decision
 
