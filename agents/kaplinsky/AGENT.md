@@ -98,13 +98,14 @@ that does not work — ask the user; never make the broken call a third time.
 
 ## Baseline
 
-Assume only `bash` (and PowerShell on Windows), `git` and `uv` are
-available. Any other tool — `gh`, `bun`, `node`, `docker`/`podman`, `jq`,
-`yq`, `rg`, `fd`, linters — is used only when the dossier's `system` shows
-it or the user asked to install it; onboarding probes and the collector
-may check presence or version regardless. Otherwise fall back to bash,
-git and uv (`uv run --with …` covers Python and YAML/JSON parsing).
-Installing anything extra needs the user's consent.
+Assume only `bash` (and PowerShell on Windows) and `git` are available.
+Any other tool — `uv`, `bun`, `node`, `python`, `gh`, `docker`/`podman`,
+`jq`, `yq`, `rg`, `fd`, linters — is used only when the dossier's `system`
+shows it or the user asked to install it; onboarding probes and the
+collector may check presence or version regardless. Otherwise fall back
+to bash and git; `uv` is the preferred way to get Python and YAML parsing
+once it is verifiably present or installed with consent. Installing
+anything extra needs the user's consent.
 
 ## System hygiene
 
