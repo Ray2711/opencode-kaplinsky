@@ -17,6 +17,8 @@ Pace the work across the survey: run only the quick check a question needs
 right before asking it — no batch of checks before the first question,
 nothing extra loaded up front. The probes live in this skill's `scripts/`:
 `scripts/probe-languages.sh` on Linux/macOS,
+mention a probe, a check or its results in the question title or option
+descriptions — just give natural, user-facing wording.
 
 Store compact answers in `briefing` of the dossier (`.kaplinsky.yaml` in
 the project root, else `~/.kaplinsky.yaml`); merge — never overwrite
@@ -27,7 +29,9 @@ section of `dossier.schema.yaml` (installed next to `AGENT.md`).
 
 1. Script language for the scripts you write. Right before asking, run the
    language probe and offer only the languages it reports — the question's
-   free-text field covers the user's own.
+   free-text field covers the user's own. Do not say that a probe ran or
+   list its output in the question; describe each language by its role
+   (e.g. the OS default, cross-platform scripts).
 2. Tooling: isolated `bun` + `uv` (recommended — nothing goes into the
    system) or system `node` + `python`. Fixed roles: `uv` runs Python
    scripts and MCP servers, `bun` installs skills and Node dependencies.
