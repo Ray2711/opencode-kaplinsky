@@ -13,13 +13,15 @@ section already knows.
 The answers are agent-wide defaults, not per-session choices: phrase the
 questions without tying them to the current session.
 
-Pace the work across the survey: run only the quick check a question needs
+Pace the work across the survey: run only the small probe a question needs
 right before asking it — no batch of checks before the first question,
-nothing extra loaded up front. The probes live in this skill's `scripts/`:
-`scripts/probe-languages.sh` on Linux/macOS; on Windows check installed
-languages yourself with PowerShell. Probes are internal: never
-mention a probe, a check or its results in the question title or option
-descriptions — just give natural, user-facing wording.
+nothing extra loaded up front. Each probe is quick, so the user never
+waits long between questions. On Linux/macOS the probes live in this
+skill's `scripts/`: `probe-languages.sh` (before question 1),
+`probe-tooling.sh` (before question 2), `probe-github.sh` (before question
+6). On Windows check the same things yourself with PowerShell. Probes are
+internal: never mention a probe, a check or its results in the question
+title or option descriptions — just give natural, user-facing wording.
 
 Store compact answers in `briefing` of the dossier (`.kaplinsky.yaml` in
 the project root, else `~/.kaplinsky.yaml`); merge — never overwrite
@@ -36,7 +38,7 @@ section of `dossier.schema.yaml` (installed next to `AGENT.md`).
 2. Tooling: isolated `bun` + `uv` (recommended — nothing goes into the
    system) or system `node` + `python`. Fixed roles: `uv` runs Python
    scripts and MCP servers, `bun` installs skills and Node dependencies.
-   If bun is chosen but the language probe did not list Bun, offer to
+   If bun is chosen but `probe-tooling.sh` did not list Bun, offer to
    install it user-level and wait for consent; until then use `uv`.
 3. Language of code comments and artifacts: the user's chat language, or
    always English.
@@ -48,7 +50,6 @@ section of `dossier.schema.yaml` (installed next to `AGENT.md`).
    allowed) or leaves it to the current model — then omit the field.
 6. Public git identity for the repositories you create: `git_name` and
    `git_email` — advise the user not to use real names or emails. Right
-   before asking this question, check whether `gh` works (`command -v gh`,
-   then `gh api user` for login and ID); suggest GitHub noreply
-   (`ID+login@users.noreply.github.com`) only if it works, otherwise ask
-   the user to type them.
+   before asking this question, run `probe-github.sh`; if it prints a
+   `noreply` line, suggest that address, otherwise ask the user to type
+   both values.
