@@ -8,7 +8,8 @@ description: Onboarding survey — asks the user a few questions and stores the 
 Run the briefing when the user accepts onboarding (offered only when no
 dossier file was found at the start of the session) or when the user asks
 to redo it. Ask through the interactive question tool, one topic per
-question. Do not ask what the `system` section already knows.
+question — never interview in plain text. Do not ask what the `system`
+section already knows.
 The answers are agent-wide defaults, not per-session choices: phrase the
 questions without tying them to the current session.
 
