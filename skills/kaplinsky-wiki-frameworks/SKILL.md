@@ -10,8 +10,8 @@ version and API online before writing code.
 
 ## CLI
 
-- Python: Typer → type hints, Rich help, official agent skill,
-  fastest-growing (2026 surveys); `github.com/fastapi/typer`. Click →
+- Python: Typer → type hints, Rich help, official agent skill;
+  `github.com/fastapi/typer`. Click →
   decorator-based, Typer builds on it; Flask CLI;
   `github.com/pallets/click`. argparse → stdlib, a few flags, no rich
   help.
@@ -30,10 +30,10 @@ version and API online before writing code.
 
 ## TUI
 
-- Python: Textual → widgets, CSS, async, browser; easiest modern TUI,
-  `textual demo` built in; posting; `github.com/Textualize/textual`.
-  Urwid → classic, older API; `github.com/urwid/urwid`. rich.live →
-  progress/spinners, not full TUIs; `github.com/Textualize/rich`.
+- Python: Textual → widgets, CSS, async, browser; `textual demo` built in;
+  `github.com/Textualize/textual`. Urwid → classic, older API;
+  `github.com/urwid/urwid`. rich.live → progress/spinners, not full TUIs;
+  `github.com/Textualize/rich`.
 - Go: Bubble Tea → Elm architecture, pair with lipgloss + bubbles;
   gh-dash, glow; `github.com/charmbracelet/bubbletea`. tview →
   widget-based, faster start; k9s; `github.com/rivo/tview`.
