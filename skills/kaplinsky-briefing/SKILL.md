@@ -37,6 +37,6 @@ section of `dossier.schema.yaml` (installed next to `AGENT.md`).
    ask for the subagent model: the user types a model name (free models
    allowed) or leaves it to the current model — then omit the field.
 6. Public git identity for the repositories you create: `git_name` and
-   `git_email`. Suggest GitHub noreply (`ID+login@users.noreply.github.com`
-   from `gh api user`) only when `gh` is installed; otherwise ask the user
-   to type them.
+   `git_email` — advise the user not to use real names or emails. Suggest
+   GitHub noreply (`ID+login@users.noreply.github.com` from `gh api user`)
+   only when `gh` is installed; otherwise ask the user to type them.
