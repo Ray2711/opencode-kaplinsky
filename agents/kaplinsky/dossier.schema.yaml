@@ -30,7 +30,7 @@ system: # semi-static machine facts
   displays: # list of objects
     - resolution: string # e.g. 2560x1600
       refresh_hz: int
-      scale: float
+      scale: number
       primary: bool
       internal: bool
   session:
@@ -56,7 +56,7 @@ system: # semi-static machine facts
     - label: string
       mount: string
       fstype: string
-      size_gb: float
+      size_gb: number
       location: internal | external
       encrypted: bool
   package_managers: {string: string} # name: version
@@ -107,7 +107,7 @@ system: # semi-static machine facts
       egs: string
 
 briefing:
-  script_language: string # bash | powershell | python | node | ruby | perl | lua | php | own
+  script_language: string # bash | powershell | python | node | bun | deno | ruby | perl | lua | php | other
   runtime: bun+uv | system
   comments_language: user | english
   search_level: low | medium | high
