@@ -22,6 +22,6 @@ line bun bun --version
 line node node --version
 if command -v python3 >/dev/null 2>&1; then
 	line python3 python3 --version
-elif command -v python >/dev/null 2>&1; then
+elif command -v python >/dev/null 2>&1 && python --version 2>&1 | grep -q '^Python 3'; then
 	line python3 python --version
 fi
