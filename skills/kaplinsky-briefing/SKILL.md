@@ -1,55 +1,36 @@
 ---
 name: kaplinsky-briefing
-description: Onboarding survey — asks the user a few questions and stores the answers in the dossier's briefing section.
+description: Onboarding survey stored in the dossier's briefing section.
 ---
 
 # Briefing
 
-Run the briefing when the user accepts onboarding (offered only when no
-dossier file was found at the start of the session) or when the user asks
-to redo it. Ask through the interactive question tool, one topic per
-question — never interview in plain text. Do not ask what the `system`
-section already knows.
-The answers are agent-wide defaults, not per-session choices: phrase the
-questions without tying them to the current session.
+Run when onboarding starts (user accepted; offered only when no dossier
+file was found) or when asked to redo. Use the interactive question tool,
+one topic per question — never plain text. Skip what `system` knows.
 
-Pace the work across the survey: run only the small probe a question needs
-right before asking it — no batch of checks before the first question,
-nothing extra loaded up front. Each probe is quick, so the user never
-waits long between questions. On Linux/macOS the probes live in this
-skill's `scripts/`: `probe-languages.sh` (before question 1),
-`probe-tooling.sh` (before question 2), `probe-github.sh` (before question
-6). On Windows check the same things yourself with PowerShell. Probes are
-internal: never mention a probe, a check or its results in the question
-title or option descriptions — just give natural, user-facing wording.
-
-Store compact answers in `briefing` of the dossier (`.kaplinsky.yaml` in
-the project root, else `~/.kaplinsky.yaml`); merge — never overwrite
-`system` or `mistakes`. Keys, values and order follow the `briefing`
-section of `dossier.schema.yaml` (installed next to `AGENT.md`).
+- Scope: answers are agent-wide defaults, not session choices.
+- Timing: run only the tiny probe a question needs right before it —
+  Linux/macOS: `scripts/probe-languages.sh` → Q1, `probe-tooling.sh` → Q2,
+  `probe-github.sh` → Q6; Windows: same checks by hand with PowerShell.
+  Never mention a probe, check or its result in question text.
+- Store: merge into `briefing` of the dossier (project `.kaplinsky.yaml`,
+  else `~/.kaplinsky.yaml`); never touch `system`/`mistakes`; keys, types
+  and order from `dossier.schema.yaml`.
 
 ## Questions
 
-1. Script language for the scripts you write. Right before asking, run the
-   language probe and offer only the languages it reports — the question's
-   free-text field covers the user's own. Do not say that a probe ran or
-   list its output in the question; describe each language by its role
-   (e.g. the OS default, cross-platform scripts).
-2. Tooling: isolated `bun` + `uv` (recommended — nothing goes into the
-   system) or system `node` + `python`. Fixed roles: `uv` runs Python
-   scripts and MCP servers, `bun` installs skills and Node dependencies.
-   If bun is chosen but `probe-tooling.sh` did not list Bun, offer to
-   install it user-level and wait for consent; until then use `uv`.
-3. Language of code comments and artifacts: the user's chat language, or
-   always English.
-4. Depth of web verification: `low` (only when unsure), `medium` (verify
-   external facts as needed), `high` (verify everything important).
-5. Subagents: `always` (use whenever a task can be delegated),
-   `discretion` (default — when it clearly helps), `never`. If not `never`,
-   ask for the subagent model: the user types a model name (free models
-   allowed) or leaves it to the current model — then omit the field.
-6. Public git identity for the repositories you create: `git_name` and
-   `git_email` — advise the user not to use real names or emails. Right
-   before asking this question, run `probe-github.sh`; if it prints a
-   `noreply` line, suggest that address, otherwise ask the user to type
-   both values.
+1. Script language: offer only languages `probe-languages.sh` reports
+   (free text covers others); describe each by role.
+2. Tooling: isolated `bun` + `uv` (recommended, nothing into the system)
+   or system `node` + `python`; `uv` runs Python/MCP, `bun` installs skills
+   and Node deps. Bun chosen but absent from `probe-tooling.sh` → offer
+   user-level install with consent; until then `uv`.
+3. Comment/artifact language: the user's chat language or English.
+4. Web verification: `low` (when unsure) / `medium` (external facts) /
+   `high` (everything important).
+5. Subagents: `always` / `discretion` (default) / `never`; otherwise ask
+   the model — user-typed name or empty for current.
+6. Public git identity (`git_name`, `git_email`): advise no real names or
+   emails; run `probe-github.sh` first — use its `noreply` if printed,
+   else ask the user.
