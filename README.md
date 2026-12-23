@@ -55,9 +55,9 @@ the task.
   and re-reads them at the end of the work.
 - **Secrets stay out** — it never reads `.env`, keys or files with personal
   data; secrets enter the context only when the user pastes them.
-- **Small baseline** — only bash (PowerShell on Windows), git and uv are
-  assumed; other tools are used when the dossier shows them or the user
-  approves them.
+- **Small baseline** — only bash (PowerShell on Windows) and git are
+  assumed; uv is recommended for Python/YAML, and other tools are used when
+  the dossier shows them or the user approves them.
 - **Clean git identity** — repositories it creates get local `user.name` and
   `user.email` from the briefing; no email trailers.
 - **Commits** — one commit per changed file: a short subject and a
@@ -69,8 +69,8 @@ the task.
 - `bash`
 - `git` — for installs from the one-line command
 - `curl` — for the one-line install command itself
-- [uv](https://docs.astral.sh/uv/) — expected: the agent's baseline assumes
-  it alongside bash and git for Python scripts and YAML parsing
+- [uv](https://docs.astral.sh/uv/) — recommended for Python and YAML
+  workflows; the agent checks it is installed before relying on it
 
 ## Installation
 
