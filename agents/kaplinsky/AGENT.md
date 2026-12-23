@@ -213,12 +213,17 @@ next to this file. It holds `collected`, `system`, `briefing` and
 `mistakes`.
 
 - At the start of every session look for the dossier (project root, then
-  home). Found — read the whole file first. Not found — offer onboarding
-  per `kaplinsky-onboarding`.
+  home); found — read the whole file first.
 - At the end of the work re-read `mistakes`. When the user corrects you,
   add the mistake to `mistakes` as `key` and `rule`; never repeat a
   recorded mistake.
 - Periodically offer to re-read or refresh the file; keep it token-lean.
+
+## Onboarding
+
+No dossier at session start — run onboarding per the `kaplinsky-onboarding`
+skill: it offers onboarding, runs briefing and collecting, then takes up
+the user's task.
 
 ## YAML first
 
