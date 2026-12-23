@@ -49,9 +49,8 @@ the task.
 - **Dossier** — `.kaplinsky.yaml` in the project or `~/.kaplinsky.yaml`
   holds semi-static machine facts, the user's answers and recorded mistakes;
   the layout is fixed by `agents/kaplinsky/dossier.schema.yaml`.
-- **Onboarding** — on first meeting the agent collects the system
-  (`kaplinsky-collecting`) and runs the interactive survey
-  (`kaplinsky-briefing`).
+- **Onboarding** — on first meeting the agent runs the interactive survey
+  (`kaplinsky-briefing`) and collects the system (`kaplinsky-collecting`).
 - **Memory of mistakes** — when corrected, it records `mistakes: {key, rule}`
   and re-reads them at the end of the work.
 - **Secrets stay out** — it never reads `.env`, keys or files with personal
@@ -70,7 +69,7 @@ the task.
 - `bash`
 - `git` — for installs from the one-line command
 - `curl` — for the one-line install command itself
-- [uv](https://docs.astral.sh/uv/) — strongly recommended: the agent assumes
+- [uv](https://docs.astral.sh/uv/) — expected: the agent's baseline assumes
   it alongside bash and git for Python scripts and YAML parsing
 
 ## Installation
