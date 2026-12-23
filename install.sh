@@ -62,7 +62,7 @@ echo "Installed schema: $CONFIG_DIR/agents/kaplinsky/dossier.schema.yaml"
 for skill in "$SRC_DIR"/skills/kaplinsky-*/; do
 	name="$(basename "${skill%/}")"
 	mkdir -p "$CONFIG_DIR/skills/$name"
-	cp "$skill/SKILL.md" "$CONFIG_DIR/skills/$name/SKILL.md"
+	cp -R "$skill/." "$CONFIG_DIR/skills/$name/"
 	echo "Installed skill: $name"
 done
 
