@@ -72,7 +72,7 @@ procs_running() {
 	shift
 	local p
 	for p in "$@"; do
-		if printf '%s\n' "$procs" | grep -Eiq "^([^ ]*/)?${p}([^ ]*)?$"; then
+		if printf '%s\n' "$procs" | grep -Eiq "^([^ ]*/)?${p}$"; then
 			printf '%s' "$p"
 			return 0
 		fi
@@ -235,7 +235,6 @@ section_displays() {
 			done <<<"$out"
 		fi
 	fi
-	[[ ${DISPLAYS_HEADER:-0} == 0 ]] || true
 }
 
 section_session() {
@@ -288,6 +287,8 @@ section_user() {
 		else
 			sudo=prompt
 		fi
+	else
+		sudo=none
 	fi
 	printf '  user:\n'
 	kv 4 name "$name"
@@ -345,7 +346,7 @@ section_default_apps() {
 			}
 			if (prev > 0 && depth == 0) flush()
 		}
-		')
+		' || true)
 		local key val
 		while IFS='|' read -r key val; do
 			[[ -n $key ]] || continue
@@ -441,7 +442,11 @@ section_storage() {
 				KB) size_gb=$(awk -v v="$val" 'BEGIN{printf "%.4f", v/1048576}') ;;
 				esac
 			fi
-			locl=$(printf '%s' "$loc" | tr '[:upper:]' '[:lower:]')
+			locl=""
+			case $(printf '%s' "$loc" | tr '[:upper:]' '[:lower:]') in
+			internal) locl=internal ;;
+			external) locl=external ;;
+			esac
 			encbool=""
 			case $(printf '%s' "$enc" | tr '[:upper:]' '[:lower:]') in
 			yes) encbool=true ;;
@@ -460,21 +465,24 @@ section_storage() {
 		done <<<"$mounts"
 	else
 		local line padded type label mnt fs size hot rm loc enc size_gb
+		getf() {
+			local text=$1 key=$2
+			printf '%s' "$text" | sed -n "s/.* $key=\"\\([^\"]*\\)\".*/\\1/p"
+		}
 		while IFS= read -r line; do
 			[[ -n $line ]] || continue
 			padded=" $line"
-			getf() { printf '%s' "$padded" | sed -n "s/.* $1=\"\\([^\"]*\\)\".*/\\1/p"; }
-			type=$(getf TYPE)
+			type=$(getf "$padded" TYPE)
 			case $type in
 			part | lvm | crypt | raid*) ;;
 			*) continue ;;
 			esac
-			label=$(decode_hex "$(getf LABEL)")
-			mnt=$(decode_hex "$(getf MOUNTPOINT)")
-			fs=$(getf FSTYPE)
-			size=$(getf SIZE)
-			hot=$(getf HOTPLUG)
-			rm=$(getf RM)
+			label=$(decode_hex "$(getf "$padded" LABEL)")
+			mnt=$(decode_hex "$(getf "$padded" MOUNTPOINT)")
+			fs=$(getf "$padded" FSTYPE)
+			size=$(getf "$padded" SIZE)
+			hot=$(getf "$padded" HOTPLUG)
+			rm=$(getf "$padded" RM)
 			[[ -z $label && -z $mnt ]] && continue
 			case $mnt in
 			/run/media/* | /run/mount/*) ;;
@@ -555,7 +563,7 @@ section_tools() {
 	local lines=""
 	if command -v python3 >/dev/null 2>&1; then
 		append_kv lines 4 python3 python3 --version
-	elif command -v python >/dev/null 2>&1; then
+	elif command -v python >/dev/null 2>&1 && python --version 2>&1 | grep -q '^Python 3'; then
 		append_kv lines 4 python3 python --version
 	fi
 	append_kv lines 4 node node --version
@@ -616,7 +624,7 @@ section_macos() {
 
 section_linux() {
 	local id=${ID:-} like=${ID_LIKE:-} family init de wm compositor gui_shell stype theme icon_theme boot_mode immutable
-	local procs drivers dkms_list gl vk gaming_lines
+	local procs drivers dkms_list gl vk gaming_lines sv sver bv
 	case " $id $like " in
 	*debian* | *ubuntu*) family=debian ;;
 	*rhel* | *fedora* | *centos*) family=rhel ;;
@@ -624,7 +632,7 @@ section_linux() {
 	*suse* | *opensuse*) family=suse ;;
 	*alpine*) family=alpine ;;
 	*nixos*) family=nix ;;
-	*) family=$id ;;
+	*) family=other ;;
 	esac
 	init=$(cat /proc/1/comm 2>/dev/null || true)
 	de=${XDG_CURRENT_DESKTOP:-}
@@ -689,7 +697,7 @@ section_linux() {
 		seen && /Kernel driver in use:/ { sub(/.*Kernel driver in use:[ \t]*/, ""); drv = $0; flush() }
 		END { flush() }
 		' || true)
-		local glines="" drv val nv flavor awk_line
+		local glines="" drv val nv flavor
 		while IFS= read -r drv; do
 			[[ -n $drv ]] || continue
 			val=kernel
@@ -730,14 +738,16 @@ section_linux() {
 
 	gaming_lines=""
 	if command -v flatpak >/dev/null 2>&1; then
-		local sv
 		sv=$(flatpak list --app --columns=application,version 2>/dev/null | awk -F'\t' 'tolower($1) ~ /steam/ {print $2; exit}' || true)
+		bv=$(flatpak list --app --columns=application,version 2>/dev/null | awk -F'\t' 'tolower($1) ~ /bottles/ {print $2; exit}' || true)
 		if [[ -n $sv ]]; then
 			gaming_lines+="      steam: $(q "$sv (flatpak)")"$'\n'
 		fi
+		if [[ -n $bv ]]; then
+			gaming_lines+="      bottles: $(q "$bv (flatpak)")"$'\n'
+		fi
 	fi
 	if [[ -z ${sv:-} ]] && command -v steam >/dev/null 2>&1; then
-		local sver
 		sver=$(extract_version steam --version 2>/dev/null || true)
 		[[ -n $sver ]] || sver=installed
 		gaming_lines+="      steam: $(q "$sver")"$'\n'
@@ -762,11 +772,13 @@ section_linux() {
 	append_kv gaming_lines 6 wine wine --version
 	append_kv gaming_lines 6 lutris lutris --version
 	append_kv gaming_lines 6 heroic heroic --version
-	append_kv gaming_lines 6 bottles bottles --version
+	if [[ -z ${bv:-} ]]; then
+		append_kv gaming_lines 6 bottles bottles --version
+	fi
 	append_kv gaming_lines 6 mangohud mangohud --version
 	append_kv gaming_lines 6 gamemode gamemoded --version
 	append_kv gaming_lines 6 gamescope gamescope --version
-	append_kv gaming_lines 6 egs egs --version
+	append_kv gaming_lines 6 egs legendary --version
 	if [[ -n $gaming_lines ]]; then
 		printf '    gaming:\n%s' "$gaming_lines"
 	fi
