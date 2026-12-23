@@ -49,8 +49,9 @@ the task.
 - **Dossier** — `.kaplinsky.yaml` in the project or `~/.kaplinsky.yaml`
   holds semi-static machine facts, the user's answers and recorded mistakes;
   the layout is fixed by `agents/kaplinsky/dossier.schema.yaml`.
-- **Onboarding** — on first meeting the agent runs the interactive survey
-  (`kaplinsky-briefing`) and collects the system (`kaplinsky-collecting`).
+- **Onboarding** — on first meeting the `kaplinsky-onboarding` script offers
+  the choice, then runs the interactive survey (`kaplinsky-briefing`) and
+  collects the system (`kaplinsky-collecting`).
 - **Memory of mistakes** — when corrected, it records `mistakes: {key, rule}`
   and re-reads them at the end of the work.
 - **Secrets stay out** — it never reads `.env`, keys or files with personal
