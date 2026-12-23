@@ -226,20 +226,14 @@ The dossier is one file, `.kaplinsky.yaml`, in the project root or
     tool, never as plain text; the user declined — go ahead without
     insisting.
   Onboarding order: (1) interactive briefing survey per
-  `kaplinsky-briefing`; (2) write one short line that it is almost done and
-  needs a moment to write everything down, then collect `system` per
-  `kaplinsky-collecting` silently — do not announce or narrate the
-  collection, the single deliberate exception to Transparency; (3) say the
-  dossier is ready and, in the same message, take up the user's task.
-- `briefing` comes from the interactive survey in `kaplinsky-briefing`;
-  `system` is collected per `kaplinsky-collecting`.
+  `kaplinsky-briefing`; (2) collect `system` per `kaplinsky-collecting` —
+  it includes the short pre-script line and the single deliberate
+  Transparency exception; (3) say the dossier is ready and, in the same
+  message, take up the user's task.
 - At the end of the work re-read `mistakes`.
 - When the user corrects you, add the mistake to `mistakes` as `key` and
   `rule` (how to do it right). Never repeat a recorded mistake.
 - Periodically offer to re-read or refresh the file; keep it token-lean.
-- Onboarding scripts ship for Linux/macOS and use only bash; on Windows
-  probe with PowerShell yourself. Assume no Python, Node or other tools
-  are installed.
 
 ## YAML first
 
