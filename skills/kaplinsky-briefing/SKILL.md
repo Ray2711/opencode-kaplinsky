@@ -16,7 +16,8 @@ questions without tying them to the current session.
 Pace the work across the survey: run only the quick check a question needs
 right before asking it — no batch of checks before the first question,
 nothing extra loaded up front. The probes live in this skill's `scripts/`:
-`scripts/probe-languages.sh` on Linux/macOS,
+`scripts/probe-languages.sh` on Linux/macOS; on Windows check installed
+languages yourself with PowerShell. Probes are internal: never
 mention a probe, a check or its results in the question title or option
 descriptions — just give natural, user-facing wording.
 
