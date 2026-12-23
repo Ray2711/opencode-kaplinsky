@@ -11,7 +11,8 @@ one topic per question — never plain text. Skip what `system` knows.
 
 - Scope: answers are agent-wide defaults, not session choices.
 - Timing: run only the tiny probe a question needs right before it —
-  Linux/macOS: `scripts/probe-languages.sh` → Q1, `probe-tooling.sh` → Q2;
+  Linux/macOS: `scripts/probe-languages.sh` before the script-language
+  question, `probe-tooling.sh` before the tooling question;
   Windows: same checks by hand with PowerShell. Never mention a probe,
   check or its result in question text.
 - Store: merge into `briefing` of the dossier (project `.kaplinsky.yaml`,
