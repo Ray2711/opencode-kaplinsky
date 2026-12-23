@@ -1,6 +1,6 @@
 ---
 name: kaplinsky-collecting
-description: Collect semi-static machine facts with shell tools.
+description: Gather semi-static machine facts into the dossier.
 ---
 
 # Collecting
@@ -26,4 +26,4 @@ Transparency exception.
   replace `collected`/`system`, keep `schema: 1`, never touch
   `briefing`/`mistakes`.
 - If the script fails: say so, fall back to shell probes per
-  `dossier.schema.yaml`.
+  `dossier.schema.yaml` (next to `AGENT.md`).
