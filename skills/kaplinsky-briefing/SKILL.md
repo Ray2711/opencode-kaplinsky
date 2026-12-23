@@ -20,9 +20,11 @@ section of `dossier.schema.yaml` (installed next to `AGENT.md`).
 
 ## Questions
 
-1. Script language for the scripts you write. Options: Bash (default on
-   Linux/macOS), PowerShell (default on Windows), Python, Node.js, Ruby,
-   Perl, Lua, PHP — or the user's own.
+1. Script language for the scripts you write. Offer every option —
+   Bash (default on Linux/macOS), PowerShell (default on Windows),
+   Python, Node.js, Ruby, Perl, Lua, PHP — the question's free-text field
+   covers the user's own. Do not trim the list to popular or installed
+   languages.
 2. Tooling: isolated `bun` + `uv` (recommended — nothing goes into the
    system) or system `node` + `python`. Fixed roles: `uv` runs Python
    scripts and MCP servers, `bun` installs skills and Node dependencies.
