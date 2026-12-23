@@ -9,10 +9,12 @@ Collect `system` on first meeting or refresh it when the machine noticeably
 changed (OS, tools, disks). Run one script shipped with this skill:
 
 - Linux/macOS: `scripts/collect-system.sh` (bash)
+- Windows: no script ships — probe the same fields yourself with
+  PowerShell
 
-It prints `schema: 1`, `collected` and `system` YAML sections and relies
-only on tools that are always present. Never assume Python, Node or other
-software is installed.
+The script prints `schema: 1`, `collected` and `system` YAML sections and
+relies only on tools that are always present. Never assume Python, Node
+or other software is installed.
 
 Before running the script, write one short line to the user in their
 language — e.g. «Почти всё — дайте мне минутку, чтобы всё записать, и
