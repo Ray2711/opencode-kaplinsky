@@ -132,13 +132,7 @@ mistakes: # записанные ошибки и как делать прави�
 | --- | --- |
 | `agents/kaplinsky/AGENT.md` | Промпт агента: роль, принципы общения и работы |
 | `agents/kaplinsky/dossier.schema.yaml` | Каноническая раскладка досье (`.kaplinsky.yaml`) |
-| `skills/kaplinsky-agent-design/` | Как писать скиллы, промпты и правила |
-| `skills/kaplinsky-briefing/` | Онбординг-опрос и быстрые пробники: вопросы, скрипты и куда сохраняются ответы |
-| `skills/kaplinsky-code-validation/` | Проверка линтером и форматом для каждого языка |
-| `skills/kaplinsky-collecting/` | Сбор фактов о машине в секцию досье `system` |
-| `skills/kaplinsky-wiki-clean-code/` | Приёмы рефакторинга и правила чистого кода |
-| `skills/kaplinsky-wiki-design-systems/` | UI-киты для нативных GUI и WebUI |
-| `skills/kaplinsky-wiki-frameworks/` | Инструментарии для CLI, TUI, GUI и Web |
+| `skills/kaplinsky-*/` | Правила и каталоги агента; назначение указано во frontmatter каждого `SKILL.md`, рядом может быть `scripts/` |
 | `install.sh` | Устанавливает агента в OpenCode |
 
 </details>
