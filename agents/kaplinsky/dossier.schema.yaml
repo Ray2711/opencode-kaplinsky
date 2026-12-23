@@ -113,8 +113,8 @@ briefing:
   search_level: low | medium | high
   subagents: always | discretion | never
   subagent_model: string # omit = current model
-  git_name: string # public name for repositories the agent creates
-  git_email: string # public email, e.g. GitHub noreply
+  git_name: string # public name for commits in repositories the agent creates
+  git_email: string # public email for commits; any string (no @ needed)
 
 mistakes: # list of objects
   - key: string # what went wrong
