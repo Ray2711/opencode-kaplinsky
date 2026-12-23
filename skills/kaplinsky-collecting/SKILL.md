@@ -5,9 +5,10 @@ description: Gather semi-static machine facts into the dossier.
 
 # Collecting
 
-Run on first meeting or when the machine noticeably changed (OS, tools,
-disks). `scripts/collect-system.sh` (bash, Linux/macOS) prints `schema: 1`,
-`collected` and `system` YAML; on Windows no script ships — probe the
+Run during onboarding or when the machine noticeably changed (OS, tools,
+disks). The data is gathered by one code script,
+`scripts/collect-system.sh` (bash, Linux/macOS): it prints `schema: 1`,
+`collected` and `system` YAML. On Windows no script ships — probe the
 same fields with PowerShell. Assume only the shell; never install tools
 without consent.
 
