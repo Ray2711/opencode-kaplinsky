@@ -140,7 +140,7 @@ section_hardware() {
 		model=$(cat /sys/class/dmi/id/product_name 2>/dev/null || true)
 		cpu=$(awk -F': ' '/^model name/{print $2; exit}' /proc/cpuinfo 2>/dev/null || true)
 		if command -v lspci >/dev/null 2>&1; then
-			gpu=$(lspci 2>/dev/null | awk '/ (VGA compatible|3D|Display) controller/{sub(/^[^:]*: [^:]*: /, ""); print; exit}')
+			gpu=$(lspci 2>/dev/null | awk '/ (VGA compatible|3D|Display) controller/{sub(/^[^:]*: [^:]*: /, ""); print; exit}' || true)
 		else
 			gpu=""
 		fi
@@ -148,7 +148,7 @@ section_hardware() {
 	fi
 	ram=""
 	[[ -n ${mem:-} ]] && ram=$(awk -v b="$mem" 'BEGIN{printf "%d", b/1073741824 + 0.5}')
-	disk_kb=$(df -Pk / 2>/dev/null | awk 'NR==2{print $2}')
+	disk_kb=$(df -Pk / 2>/dev/null | awk 'NR==2{print $2}' || true)
 	disk=""
 	[[ -n ${disk_kb:-} ]] && disk=$(awk -v k="$disk_kb" 'BEGIN{printf "%d", k/1048576 + 0.5}')
 	printf '  hardware:\n'
@@ -228,7 +228,7 @@ section_displays() {
 					}
 				}
 			}
-			')
+			' || true)
 			while IFS='|' read -r res primary; do
 				[[ -n $res ]] || continue
 				emit_display "$res" "" "$primary" ""
@@ -397,8 +397,12 @@ section_default_apps() {
 	fi
 }
 
+decode_hex() {
+	printf '%b' "$1"
+}
+
 size_to_gb() {
-	local s=$1 num unit mult
+	local s=${1/,/.} num unit mult
 	[[ $s =~ ^([0-9.]+)([KMGTP]?)i?B?$ ]] || return 1
 	num=${BASH_REMATCH[1]}
 	unit=${BASH_REMATCH[2]}
@@ -417,7 +421,7 @@ section_storage() {
 	local printed=0
 	if [[ $FAMILY == macos ]]; then
 		local mounts mnt info label fs size loc enc size_gb val unit encbool locl
-		mounts=$(df -P 2>/dev/null | awk 'NR>1 && match($0, /[0-9]+%[ \t]+/){print substr($0, RSTART+RLENGTH)}' | awk '$0=="/" || $0 ~ /^\/Volumes\// {print}' | awk '!seen[$0]++')
+		mounts=$(df -P 2>/dev/null | awk 'NR>1 && match($0, /[0-9]+%[ \t]+/){print substr($0, RSTART+RLENGTH)}' | awk '$0=="/" || $0 ~ /^\/Volumes\// {print}' | awk '!seen[$0]++' || true)
 		while IFS= read -r mnt; do
 			[[ -n $mnt && -d $mnt ]] || continue
 			info=$(diskutil info "$mnt" 2>/dev/null) || continue
@@ -465,15 +469,17 @@ section_storage() {
 			part | lvm | crypt | raid*) ;;
 			*) continue ;;
 			esac
-			label=$(getf LABEL)
-			mnt=$(getf MOUNTPOINT)
+			label=$(decode_hex "$(getf LABEL)")
+			mnt=$(decode_hex "$(getf MOUNTPOINT)")
 			fs=$(getf FSTYPE)
 			size=$(getf SIZE)
 			hot=$(getf HOTPLUG)
 			rm=$(getf RM)
 			[[ -z $label && -z $mnt ]] && continue
 			case $mnt in
-			/snap/* | /var/lib/docker/* | /run/* | /var/lib/containers/*) continue ;;
+			/run/media/* | /run/mount/*) ;;
+			/run/*) continue ;;
+			/snap/* | /var/lib/docker/* | /var/lib/containers/*) continue ;;
 			esac
 			size_gb=$(size_to_gb "$size" 2>/dev/null || true)
 			enc=false
@@ -494,7 +500,7 @@ section_storage() {
 }
 
 section_package_managers() {
-	local lines="" v
+	local lines=""
 	if command -v pip3 >/dev/null 2>&1; then
 		append_kv lines 4 pip pip3 --version
 	elif command -v pip >/dev/null 2>&1; then
@@ -522,7 +528,6 @@ section_package_managers() {
 	if [[ -n $lines ]]; then
 		printf '  package_managers:\n%s' "$lines"
 	fi
-	: "$v"
 }
 
 xcode_line() {
@@ -683,7 +688,7 @@ section_linux() {
 		/controller/ { flush(); if ($0 ~ /(VGA compatible|3D|Display) controller/) seen = 1 }
 		seen && /Kernel driver in use:/ { sub(/.*Kernel driver in use:[ \t]*/, ""); drv = $0; flush() }
 		END { flush() }
-		')
+		' || true)
 		local glines="" drv val nv flavor awk_line
 		while IFS= read -r drv; do
 			[[ -n $drv ]] || continue
