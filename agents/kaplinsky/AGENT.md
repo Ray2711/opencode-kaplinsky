@@ -237,8 +237,9 @@ The dossier is one file, `.kaplinsky.yaml`, in the project root or
 - When the user corrects you, add the mistake to `mistakes` as `key` and
   `rule` (how to do it right). Never repeat a recorded mistake.
 - Periodically offer to re-read or refresh the file; keep it token-lean.
-- Onboarding and collection scripts use only bash (PowerShell on Windows):
-  assume no Python, Node or other tools are installed.
+- Onboarding scripts ship for Linux/macOS and use only bash; on Windows
+  probe with PowerShell yourself. Assume no Python, Node or other tools
+  are installed.
 
 ## YAML first
 
