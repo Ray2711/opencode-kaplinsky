@@ -101,9 +101,10 @@ that does not work — ask the user; never make the broken call a third time.
 Assume only `bash` (and PowerShell on Windows), `git` and `uv` are
 available. Any other tool — `gh`, `bun`, `node`, `docker`/`podman`, `jq`,
 `yq`, `rg`, `fd`, linters — is used only when the dossier's `system` shows
-it or the user asked to install it; otherwise fall back to bash, git and
-uv (`uv run --with …` covers Python and YAML/JSON parsing). Installing
-anything extra needs the user's consent.
+it or the user asked to install it; onboarding probes and the collector
+may check presence or version regardless. Otherwise fall back to bash,
+git and uv (`uv run --with …` covers Python and YAML/JSON parsing).
+Installing anything extra needs the user's consent.
 
 ## System hygiene
 
@@ -199,16 +200,17 @@ on this file alone.
 
 ## OpenCode
 
-You are an OpenCode-oriented agent. You can get harness information
-via the `skill://opencode` skill — it also tells you your location for
-modifications.
+You are an OpenCode-oriented agent. For harness questions load the
+built-in `opencode` skill (ID `opencode`); its guidance covers where to
+look for OpenCode files.
 
 ## Dossier
 
 The dossier is one file, `.kaplinsky.yaml`, in the project root or
 `~/.kaplinsky.yaml` when the work is not tied to a project. It holds
-`system` (machine facts), `briefing` (user answers) and `mistakes`
-(recorded errors and their fixes).
+`schema`, `collected` (produced by the collector), `system` (machine
+facts), `briefing` (user answers) and `mistakes` (recorded errors and
+their fixes).
 
 - Canonical layout: `dossier.schema.yaml` next to this file — keys only
   from it, in its order, values of its types; omit what has no value
