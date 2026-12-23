@@ -24,13 +24,12 @@ not session choices.
    in the question. Store the answer verbatim (`bash`, `node`, …).
 
 3. `runtime` — tooling: isolated `bun` + `uv` (recommended, nothing into
-   the system) or system `node` + `python`; `uv` runs Python/MCP, `bun`
-   installs skills and Node deps. Never present a tool as already
-   available: compare the choice with `scripts/probe-tooling.sh`, say
-   plainly which of the pair is installed and which is missing, and offer
-   to install the missing ones — only the first, only the second, both,
-   or none — user-level and only with consent. Until installed, use what
-   is already present.
+   the system) or system `node` + `python` (`uv` runs Python/MCP, `bun`
+   installs skills and Node deps). Compare the choice with
+   `scripts/probe-tooling.sh` and say plainly which tool is installed and
+   which is missing; never present a tool as already available. Offer to
+   install missing ones (first, second, both, none) at user level with
+   consent; until then use what is present.
 
 4. `comments_language` — comment/artifact language: the user's chat
    language (`user`) or English (`english`).
@@ -47,7 +46,10 @@ not session choices.
    `John Doe` / `john.doe@example.com` — or let the user type their own
    name and email. Git accepts any strings, so take the second value as
    `git_email` even without `@` or a domain; never correct it or suggest
-   service-specific addresses.
+   service-specific addresses. As soon as onboarding finishes, with the
+   user's explicit confirmation, set global git config `user.name` and
+   `user.email` to these values; never add email trailers
+   (`Signed-off-by`, `Co-authored-by`).
 
 8. Store: merge answers into `briefing` of the dossier; never touch
    `system` or `mistakes`; keys, types and order per `dossier.schema.yaml`.
